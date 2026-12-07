@@ -168,6 +168,7 @@ html,body{overflow:visible;background:#fff!important;-webkit-print-color-adjust:
 .dist-foot button{font-size:1.6rem;padding:14px 46px;border-radius:18px}
 .dist-foot button:disabled{opacity:.35}
 </style>
+<style id="hfbCss">/* 개발자에게 의견 보내기(카카오톡 1:1 오픈채팅 「지구별 LAB」) — 교사용 준비 화면·옵션 창에만 */.hfb-foot{flex:none;display:flex;align-items:center;gap:14px;margin-top:12px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:14px;padding:8px 14px}.hfb-foot p{flex:1;margin:0;font-size:.95rem;font-weight:700;color:#78350F;line-height:1.35}.hfb-btn{font-size:1.05rem;padding:10px 18px;border-radius:14px;background:#FEE500;color:#3C1E1E;white-space:nowrap}.hfb-opt{margin-top:auto;display:flex;flex-direction:column;gap:8px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:18px;padding:12px 16px}.hfb-opt p{margin:0;font-size:.92rem;font-weight:700;color:#78350F;line-height:1.4}#hfbOv{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:700;display:none;align-items:center;justify-content:center;padding:12px}#hfbOv.open{display:flex}.hfb-box{background:#fff;border-radius:24px;padding:22px 26px;width:min(560px,96vw);max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.hfb-box h2{margin:0;font-size:1.5rem;font-weight:900}.hfb-box .hfb-app{margin:0;color:#64748B;font-weight:700}.hfb-box .hfb-txt{margin:0;font-size:1.05rem;line-height:1.5;font-weight:700;color:#334155}.hfb-go{font-size:1.25rem;padding:16px 20px;border-radius:18px;background:#FEE500;color:#3C1E1E}.hfb-copy{display:flex;align-items:center;gap:10px;background:#F8FAFC;border:2px solid #E2E8F0;border-radius:14px;padding:8px 12px}.hfb-copy span{flex:1;font-size:.9rem;color:#475569;word-break:break-all}.hfb-copy button,.hfb-close{font-size:1rem;padding:10px 16px;border-radius:12px;background:#E2E8F0;color:#1E293B}.hfb-note{min-height:1.3em;margin:0;font-weight:800;color:#047857}.hfb-note.err{color:#B91C1C}.hfb-row{display:flex;justify-content:flex-end}@media (max-height:500px){.hfb-opt{padding:8px 12px}.hfb-opt p{display:none}.hfb-foot{padding:0;margin-top:4px;background:none;border:0;justify-content:flex-end}.hfb-foot p{display:none}.hfb-btn{font-size:.9rem;padding:6px 12px}.hfb-box{padding:14px 18px;gap:8px}.hfb-box .hfb-txt{font-size:.92rem}.hfb-go{padding:10px 14px;font-size:1.05rem}}@media print{.hfb-foot,.hfb-opt,#hfbOv{display:none!important}}</style>
 </head>
 <body>
 <input type="file" id="fileInput" multiple accept="image/*" style="display:none">
@@ -183,6 +184,7 @@ html,body{overflow:visible;background:#fff!important;-webkit-print-color-adjust:
 </div>
 <div class="info-bar">진행자 조: 목록 순서대로 2명씩(1조=1·2번, 2조=3·4번, 3조=5·6번) / 핸드벨: [🔔 음 나누기]에서 곡을 고르고 음마다 한 친구씩 정해요(겹치지 않아요)</div>
 <div class="grid" id="studentGrid"></div>
+<div class="hfb-foot"><button type="button" class="hfb-btn" data-hfb-open>💬 개발자에게 의견 보내기</button><p>프로그램을 쓰다 불편한 점·고장·바라는 기능은 카카오톡 1:1 오픈채팅 「지구별 LAB」으로 편하게 남겨 주세요. 다른 분은 대화를 볼 수 없고, 익명 프로필로 들어와도 돼요.</p></div>
 </section>
 <section id="playScreen" class="screen">
 <div class="play-header">
@@ -239,7 +241,9 @@ html,body{overflow:visible;background:#fff!important;-webkit-print-color-adjust:
 <div class="opt-row"><span class="opt-label">⑤ 화살표 안내</span><button type="button" class="opt-toggle" id="optArrow"></button></div>
 <div class="opt-row"><span class="opt-label">⑥ 기다림 모래시계</span><button type="button" class="opt-toggle" id="optTimer"></button></div>
 <div class="opt-row"><span class="opt-label">↳ 기다림 시간(초)</span><div class="opt-seg" id="optTimerSecSeg"><button type="button" data-sec="5">5초</button><button type="button" data-sec="10">10초</button><button type="button" data-sec="15">15초</button></div></div>
-</div></aside>
+</div>
+<div class="hfb-opt"><button type="button" class="hfb-btn" data-hfb-open>💬 개발자에게 의견 보내기</button><p>프로그램을 쓰다 불편한 점·고장·바라는 기능은 카카오톡 1:1 오픈채팅 「지구별 LAB」으로 편하게 남겨 주세요. 다른 분은 대화를 볼 수 없고, 익명 프로필로 들어와도 돼요.</p></div>
+</aside>
 <div class="cue-toast" id="cueToast">이 기기는 음성을 지원하지 않아요</div>
 <div class="cue-flash" id="cueFlash"></div>
 <div id="distModal" class="dist-modal"><div class="dist-box">
@@ -524,6 +528,28 @@ $('optBubbleSeg').onclick=guard(e=>{const b=e.target.closest('button');if(!b)ret
 $('optTimerSecSeg').onclick=guard(e=>{const b=e.target.closest('button');if(!b)return;hbOpt.timerSec=Number(b.dataset.sec)||10;stopWaitTimer();saveOpt();syncOptUI();renderCues()});
 }
 window.addEventListener('DOMContentLoaded',initCues);
+</script>
+<script>/* 개발자에게 의견 보내기: 카카오톡 1:1 오픈채팅 「지구별 LAB」(들어온 사람마다 따로 대화, 서로 안 보여요). 학생·이름 정보는 보내지 않아요. */
+(function(){var URL='https://open.kakao.com/o/sm3JMk0i',APP='하모니 연주';
+var GUIDE='하모니 연주를 쓰다가 불편한 점, 고장, 바라는 기능, 좋았던 점을 카카오톡 1:1 오픈채팅 「지구별 LAB」으로 편하게 남겨 주세요. 다른 분은 대화를 볼 수 없고, 익명 프로필로 들어와도 돼요. 화면 캡처를 함께 보내 주시면 더 빨리 고칠 수 있어요.';
+function info(){var p=String(location.href).split(/[?#]/)[0];return "["+APP+"] 페이지: "+p;}
+var ov=null;function build(){ov=document.createElement("div");ov.id="hfbOv";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","hfbTtl");
+ov.innerHTML='<div class="hfb-box"><h2 id="hfbTtl">💬 개발자에게 의견 보내기</h2><p class="hfb-app"></p><p class="hfb-txt"></p>'+
+'<button type="button" class="hfb-go" data-hfb="go">💬 카카오톡 오픈채팅 「지구별 LAB」 열기</button>'+
+'<div class="hfb-copy"><span></span><button type="button" data-hfb="copy">📋 앱 정보 복사</button></div><p class="hfb-note" role="status" aria-live="polite"></p>'+
+'<div class="hfb-row"><button type="button" class="hfb-close" data-hfb="close">닫기</button></div></div>';
+ov.querySelector(".hfb-app").textContent=APP;ov.querySelector(".hfb-txt").textContent=GUIDE;ov.querySelector(".hfb-copy span").textContent=info();
+ov.addEventListener("click",function(e){if(e.target===ov){close();return}var t=e.target.closest&&e.target.closest("[data-hfb]");if(!t)return;var a=t.getAttribute("data-hfb");if(a==="close")close();else if(a==="go")go();else if(a==="copy")copy();});
+ov.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();close();}});document.body.appendChild(ov);}
+function note(t,err){var n=ov.querySelector(".hfb-note");n.textContent=t||"";n.className="hfb-note"+(err?" err":"");}
+var opener=null;function open(){if(!ov)build();opener=document.activeElement;note("");ov.classList.add("open");setTimeout(function(){try{ov.querySelector(".hfb-go").focus()}catch(e){}},30);}
+function close(){if(!ov)return;ov.classList.remove("open");try{opener&&opener.focus&&opener.focus()}catch(e){}}
+function go(){var w=null;try{w=window.open(URL,"_blank","noopener")}catch(e){}note("오픈채팅방을 새 창으로 열었어요. 「앱 정보 복사」를 눌러 붙여 넣으면 어느 화면인지 알 수 있어요.");}
+function legacy(t){try{var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";ov.appendChild(a);a.select();var r=document.execCommand("copy");a.remove();return r}catch(e){return false}}
+function copy(){var t=info()+"\n의견: ";var done=function(r){note(r?"복사했어요. 오픈채팅방 글 칸에 붙여 넣어 주세요.":"복사하지 못했어요. 위 글을 그대로 적어 주세요.",!r)};
+try{if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext!==false){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(legacy(t))});return}}catch(e){}done(legacy(t));}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hfb-open]");if(b){e.preventDefault();open();}});
+window.HFeedback={open:open,close:close,url:URL,guide:GUIDE};})();
 </script>
 </body>
 </html>
